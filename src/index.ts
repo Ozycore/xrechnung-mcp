@@ -24,7 +24,7 @@ import {
 import { tools } from "./tools.js";
 
 const PACKAGE_NAME = "@e-rechnung-inbox/xrechnung-mcp";
-const PACKAGE_VERSION = "0.1.0";
+const PACKAGE_VERSION = "0.1.3";
 
 async function main(): Promise<void> {
   const server = new Server(

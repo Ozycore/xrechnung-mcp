@@ -10,7 +10,7 @@
 import {
   extractXmlFromPdfBase64,
   parseInvoiceXml,
-  validateInvoiceData,
+  validateInvoiceXml,
 } from "@e-rechnung-inbox/xrechnung-core";
 
 type TextContent = { type: "text"; text: string };
@@ -44,34 +44,9 @@ export function handleValidateXRechnung(args: unknown): ToolResult {
   }
 
   try {
-    const { parsed, lineItems } = parseInvoiceXml(xml);
-    const format =
-      xml.toLowerCase().includes("zugferd") ||
-      xml.toLowerCase().includes("factur-x")
-        ? "zugferd"
-        : "xrechnung";
-    const { issues, validationStatus, validationScore } = validateInvoiceData(
-      parsed,
-      lineItems,
-      format,
-    );
-
-    return ok({
-      status: validationStatus,
-      score: validationScore,
-      issueCount: issues.length,
-      issues,
-      parsed: {
-        invoiceNumber: parsed.invoiceNumber,
-        invoiceDate: parsed.invoiceDate,
-        senderName: parsed.senderName,
-        buyerName: parsed.buyerName,
-        currency: parsed.currency,
-        grossAmount: parsed.grossAmount,
-        customizationId: parsed.customizationId,
-        specificationId: parsed.specificationId,
-      },
-    });
+    // The same verdict as the hosted endpoint and the inbox: data checks plus
+    // the XML conformance checks (profile, business rules).
+    return ok(validateInvoiceXml(xml));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return fail(`validate_xrechnung failed: ${message}`);

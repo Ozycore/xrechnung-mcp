@@ -35,7 +35,9 @@ jobs:
           tar xzf /tmp/e-rechnung-inbox-xrechnung-mcp-*.tgz -C /tmp/extract
           # The mirror tracks source + manifest; README/LICENSE/smithery.yaml
           # and this workflow are mirror-owned and never overwritten.
-          rsync -a --delete /tmp/extract/package/src/ src/ 2>/dev/null || true
+          # Fails on a tarball without src/ (0.1.2 and older): copying only
+          # package.json would label the old source with the new version.
+          rsync -a --delete /tmp/extract/package/src/ src/
           cp /tmp/extract/package/package.json package.json
 
       - name: Open a pull request for drift, if any

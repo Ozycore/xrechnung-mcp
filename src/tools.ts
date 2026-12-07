@@ -12,7 +12,7 @@ export const tools = [
   {
     name: "validate_xrechnung",
     description:
-      "Validate an XRechnung or ZUGFeRD/Factur-X XML document against the EN 16931 core model. Returns a structured report with severity-graded issues. Stateless, offline.",
+      "Validate an XRechnung or ZUGFeRD/Factur-X XML document: EN 16931 core fields and totals, the declared profile, and a set of business rules. Returns a status (valid, warning or invalid), a score and severity-graded issues. Stateless, offline. Not the official KoSIT validator.",
     inputSchema: {
       type: "object",
       properties: {
